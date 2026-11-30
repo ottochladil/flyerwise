@@ -39,4 +39,11 @@ public class ProductService {
                 .map(ProductResponse::from)
                 .toList();
     }
+
+    @Transactional(readOnly = true)
+    public ProductResponse findById(Long id) {
+        return productRepository.findById(id)
+                .map(ProductResponse::from)
+                .orElseThrow(() -> new ProductNotFoundException(id));
+    }
 }

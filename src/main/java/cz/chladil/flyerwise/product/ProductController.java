@@ -34,4 +34,9 @@ public class ProductController {
     public List<ProductResponse> search(@RequestParam(name = "q", required = false) String query) {
         return productService.search(query);
     }
+
+    @GetMapping("/{id}")
+    public ProductResponse findById(@PathVariable Long id) {
+        return productService.findById(id);
+    }
 }
