@@ -3,6 +3,7 @@ package cz.chladil.flyerwise.product;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 @Entity
 @Table(name = "product")
@@ -62,5 +63,9 @@ public class Product {
 
     public BigDecimal getPackageSize() {
         return packageSize;
+    }
+
+    public BigDecimal unitPriceFor(BigDecimal price) {
+        return price.divide(packageSize, 2, RoundingMode.HALF_UP);
     }
 }
