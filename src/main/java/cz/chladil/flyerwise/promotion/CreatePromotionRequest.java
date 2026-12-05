@@ -20,4 +20,14 @@ public record CreatePromotionRequest(
                 loyaltyCardOnly = false;
             }
         }
+
+        @AssertTrue(message = "must not be before validFrom")
+        public boolean isValidToNotBeforeValidFrom() {
+            return validFrom == null || validTo == null || !validTo.isBefore(validFrom);
+        }
+
+        @AssertTrue(message = "must be greater than price")
+        public boolean isRegularPriceGreaterThanPrice() {
+            return regularPrice == null || price == null || regularPrice.compareTo(price) > 0;
+        }
 }
