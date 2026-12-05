@@ -12,6 +12,12 @@ public record CreatePromotionRequest(
         @Positive @Digits(integer = 8, fraction = 2) BigDecimal regularPrice,
         @NotNull LocalDate validFrom,
         @NotNull LocalDate validTo,
-        boolean loyaltyCardOnly
+        Boolean loyaltyCardOnly
         ) {
+
+        public CreatePromotionRequest {
+            if (loyaltyCardOnly == null) {
+                loyaltyCardOnly = false;
+            }
+        }
 }
