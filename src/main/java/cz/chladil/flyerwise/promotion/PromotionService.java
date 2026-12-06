@@ -10,6 +10,10 @@ import cz.chladil.flyerwise.store.StoreNotFoundException;
 import cz.chladil.flyerwise.store.StoreRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.time.LocalDate;
+import java.util.List;
 
 @Service
 public class PromotionService {
@@ -56,4 +60,14 @@ public class PromotionService {
 
         return PromotionResponse.from(saved);
     }
+
+    @Transactional(readOnly = true)
+    public List<PromotionResponse> findValidOn(Long storeId, LocalDate validOn) {
+        LocalDate date = validOn != null ? validOn : LocalDate.now();
+        return promotionRepository.findValidOn(date, storeId)
+                .stream()
+                .map(PromotionResponse::from)
+                .toList();
+    }
+
 }
